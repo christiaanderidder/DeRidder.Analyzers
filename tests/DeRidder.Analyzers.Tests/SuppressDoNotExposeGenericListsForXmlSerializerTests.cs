@@ -12,14 +12,14 @@ internal sealed class SuppressDoNotExposeGenericListsForXmlSerializerTests
     [Test]
     [Arguments(
         """
-            using System.Collections.Generic;
-            using System.Xml.Serialization;
+        using System.Collections.Generic;
+        using System.Xml.Serialization;
 
-            public class MyModel
-            {
-                public List<string> {|#0:Items|} { get; init; } = [];
-            }
-            """
+        public class MyModel
+        {
+            public List<string> {|#0:Items|} { get; init; } = [];
+        }
+        """
     )]
     public async Task ReportOnPublicTypeWithConcreteList(
         string code,
@@ -42,52 +42,52 @@ internal sealed class SuppressDoNotExposeGenericListsForXmlSerializerTests
     [Test]
     [Arguments(
         """
-            using System.Collections.Generic;
-            using System.Xml.Serialization;
+        using System.Collections.Generic;
+        using System.Xml.Serialization;
 
-            [XmlRoot("Test")]
-            public class MyModel
-            {
-                public List<string> {|#0:Items|} { get; init; } = [];
-            }
-            """
+        [XmlRoot("Test")]
+        public class MyModel
+        {
+            public List<string> {|#0:Items|} { get; init; } = [];
+        }
+        """
     )]
     [Arguments(
         """
-            using System.Collections.Generic;
-            using System.Xml.Serialization;
+        using System.Collections.Generic;
+        using System.Xml.Serialization;
 
-            public class MyModel
-            {
-                [XmlArray("Test")]
-                public List<string> {|#0:Items|} { get; init; } = [];
-            }
-            """
+        public class MyModel
+        {
+            [XmlArray("Test")]
+            public List<string> {|#0:Items|} { get; init; } = [];
+        }
+        """
     )]
     [Arguments(
         """
-            using System.Collections.Generic;
-            using System.Xml.Serialization;
+        using System.Collections.Generic;
+        using System.Xml.Serialization;
 
-            public class MyModel
-            {
-                [XmlArrayItem("TestItem")]
-                public List<string> {|#0:Items|} { get; init; } = [];
-            }
-            """
+        public class MyModel
+        {
+            [XmlArrayItem("TestItem")]
+            public List<string> {|#0:Items|} { get; init; } = [];
+        }
+        """
     )]
     [Arguments(
         """
-            using System.Collections.Generic;
-            using System.Xml.Serialization;
+        using System.Collections.Generic;
+        using System.Xml.Serialization;
 
-            public class MyModel
-            {
-                [XmlElement("Test")]
-                public string Test { get; init; } = "";
-                public List<string> {|#0:Items|} { get; init; } = [];
-            }
-            """
+        public class MyModel
+        {
+            [XmlElement("Test")]
+            public string Test { get; init; } = "";
+            public List<string> {|#0:Items|} { get; init; } = [];
+        }
+        """
     )]
     public async Task DoNotReportOnPublicTypeWithConcreteListWithXmlSerializerAttributes(
         string code,
